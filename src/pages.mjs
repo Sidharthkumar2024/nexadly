@@ -12,10 +12,10 @@ const productNames = { callvani: 'CallVani', adgrowly: 'Adgrowly', 'chair-manage
 
 export const services = [
   {
-    slug: 'website-development', name: 'Website Development', group: 'Build', mark: 'WWW',
-    heading: 'Exceptional websites.<br> Built to perform.',
-    intro: 'Your website should make a strong first impression and make the next step effortless. We bring design, development and performance together around your business.',
-    summary: 'Responsive websites, thoughtful customer journeys and dependable web applications.',
+    slug: 'website-development', name: 'Website Development', seoTitle: 'Website Design & Development', group: 'Build', mark: 'WWW',
+    heading: 'Website design<br> &amp; <em>development.</em>',
+    intro: 'Give customers a clear view of your business and a straightforward next step. We design and develop business websites, Shopify stores and web applications, from content structure to launch.',
+    summary: 'Website design and development for business websites, Shopify stores and web applications, including content structure, integrations and launch support.',
     scope: ['Corporate websites', 'Business websites', 'Landing pages', 'WordPress development', 'Shopify development', 'E-commerce websites', 'React and Next.js websites', 'Web applications', 'Website redesign', 'Maintenance and migration', 'Performance optimization', 'API integrations'],
     pillars: [['A clear first impression', 'Translate your positioning into purposeful layouts, concise content and a visual identity that feels like your business.'], ['A better path to action', 'Plan the navigation, product discovery and enquiry journeys around what your visitors need to accomplish.'], ['A foundation for growth', 'Define the content system, integrations and ongoing maintenance your team will need after launch.']],
     questions: ['Who is the website for, and what should visitors do next?', 'Which content, brand assets and integrations already exist?', 'Who will manage the website after launch?'],
@@ -101,10 +101,10 @@ export const services = [
     cta: 'Plan your growth strategy', visual: ['Make the next connection', 'Audience', 'Creative', 'Action']
   },
   {
-    slug: 'search-engine-optimization', name: 'Search Engine Optimization', group: 'Grow', mark: 'SEO',
-    heading: 'Be easier to find.<br> Be worth finding.',
-    intro: 'Build a stronger foundation for organic discovery. We combine technical improvements, useful content and local visibility work to support long-term search growth.',
-    summary: 'Technical SEO, content optimization and local search strategy.',
+    slug: 'search-engine-optimization', name: 'Search Engine Optimization', seoTitle: 'SEO Services & Technical Website Audits', group: 'Grow', mark: 'SEO',
+    heading: 'SEO services.<br> <em>Built on useful content.</em>',
+    intro: 'Help search engines understand your website and visitors find useful answers. We review technical issues, improve page content and plan local visibility work, with progress measured over time.',
+    summary: 'Technical SEO audits, on-page improvements, content planning and local search setup, with measurement and clear priorities for your website.',
     scope: ['Technical SEO', 'On-page SEO', 'Off-page SEO', 'Local SEO', 'Keyword research', 'Content optimization', 'SEO audits', 'Google Search Console setup', 'Structured data', 'Website performance', 'Competitor analysis', 'Monthly reporting'],
     pillars: [['Make the foundation work', 'Review crawlability, page structure, performance and the technical issues that make a website harder to understand.'], ['Answer the right questions', 'Use search intent and keyword research to plan content that is useful to the people you want to reach.'], ['Understand your progress', 'Track agreed indicators and explain the work, the findings and the next priorities without promising a fixed ranking.']],
     questions: ['Which services, locations or products matter most?', 'What access and historical search data are available?', 'Which pages should attract your most relevant visitors?'],
@@ -378,7 +378,7 @@ function servicePage(service) {
   const detail = serviceDetails[service.slug];
   const enquiryUrl = `/contact/?interest=${service.slug}`;
   return {
-    title: `${service.name} | Nexadly`, description: service.summary,
+    title: `${service.seoTitle || service.name} | Nexadly`, description: service.summary,
     seo: { name: service.name, serviceType: service.name, ...(service.slug === 'jio-advertising-solutions' ? { areaServed: ['India'] } : {}) },
     body: wrap(`<section class="container nx-detail-hero"><div><p class="eyebrow">${link('/services/', 'OUR SERVICES')} / ${service.group.toUpperCase()}</p><h1>${service.heading}</h1><p class="lead">${service.intro}</p>${link(enquiryUrl, service.cta, 'button button-dark')}<p class="nx-market-note">${service.slug === 'jio-advertising-solutions' ? 'Campaign planning subject to audience fit, inventory availability and authorization.' : 'A defined scope shaped around your business, team and goals.'}</p></div>${serviceVisual(service)}</section>
       <nav class="container nx-service-jump" aria-label="On this service page"><span>EXPLORE THE SERVICE</span><a href="#deliverables">Deliverables</a><a href="#process">Our process</a><a href="#service-faq">Questions & answers</a></nav>
@@ -429,7 +429,7 @@ export const pages = {};
 pages['/services/'] = {
   title:'Technology, AI & Digital Growth Services | Nexadly',
   description:'Explore Nexadly services across websites, apps, custom software, SaaS, AI automation, digital marketing, design and cloud infrastructure.',
-  body:wrap(`${hero('OUR SERVICES','Good ideas deserve<br> <em>great execution.</em>','Websites, Shopify stores, software, automation and digital growth. Connected around the next step for your business.',link('/contact/','Let’s talk about your project','button button-dark'))}
+  body:wrap(`${hero('OUR SERVICES','Website, software<br> &amp; <em>automation services.</em>','Websites, Shopify stores, software, automation and digital growth. Connected around the next step for your business.',link('/contact/','Let’s talk about your project','button button-dark'))}
     <section class="container nx-services-index"><nav class="nx-category-nav" aria-label="Service categories">${groups.map(([name])=>`<a href="#${name.toLowerCase()}">${name} <span aria-hidden="true">↓</span></a>`).join('')}</nav>
     ${groups.map(([name,intro],groupIndex)=>`<section id="${name.toLowerCase()}" class="nx-service-group"><div class="nx-group-heading"><span>0${groupIndex+1}</span><h2>${name}.</h2><p>${intro}</p></div><div class="nx-service-rows">${services.filter(service=>service.group===name).map(service=>`<a class="nx-service-row" href="/services/${service.slug}/"><h3>${service.name}</h3><p>${service.summary}</p><span class="nx-round-arrow" aria-hidden="true">↗</span></a>`).join('')}</div></section>`).join('')}</section>
     <section class="nx-soft-section"><div class="container section"><div class="nx-section-intro"><p class="eyebrow">A CLEAR WAY FORWARD</p><h2>From your idea.<br> To a working solution.</h2></div>${process}</div></section>
