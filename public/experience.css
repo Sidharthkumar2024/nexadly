@@ -56,3 +56,7 @@
  .nx-support-launcher span{display:none}
  .nx-support-launcher::before{content:"";width:24px;height:24px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='white' stroke-width='1.7' fill='none' stroke-linejoin='round'%3E%3Cpath d='M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 5zM7 8h10m-10 4h7'/%3E%3C/svg%3E")}
 }
+/* Retain the contact panel on slow or blocked connections. */
+body:has([data-nx-webchat-launcher]) .nx-support-launcher,
+body:has(#nx-support:not([hidden])) [data-nx-webchat-launcher]{display:none!important}
+@media(max-width:600px){[data-nx-webchat-launcher]{transform:scale(.8);transform-origin:bottom right}}
