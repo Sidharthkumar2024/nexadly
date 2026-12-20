@@ -1,11 +1,10 @@
-// Company contact address supplied by the owner for publication.
-// This does not assert that incorporation documents have been independently reviewed.
+// Registered address transcribed from the incorporation certificate supplied by the owner.
 export const companyAddress = Object.freeze({
-  streetAddress: 'RK Garden, New BEL Road, RMV 2nd Stage',
-  addressLocality: 'Bangalore',
-  addressRegion: 'Karnataka',
-  postalCode: '560054',
+  streetAddress: 'D-13 KHNO.62/10/1, Nangli Vihar, Nangloi',
+  addressLocality: 'New Delhi',
+  addressRegion: 'Delhi',
+  postalCode: '110041',
   addressCountry: 'IN',
 });
-export const companyAddressText = 'RK Garden, New BEL Road, RMV 2nd Stage, Bangalore, Karnataka 560054, India';
-export const companyAddressHtml = 'RK Garden, New BEL Road, RMV 2nd Stage<br>Bangalore, Karnataka 560054, India';
+export const companyAddressText = 'D-13 KHNO.62/10/1, Nangli Vihar, Nangloi, New Delhi, Delhi 110041, India';
+export const companyAddressHtml = 'D-13 KHNO.62/10/1, Nangli Vihar, Nangloi<br>New Delhi, Delhi 110041, India';

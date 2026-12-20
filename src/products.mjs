@@ -19,6 +19,7 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (s) => ({ '&':'&amp;
 const external = (p, label = `Visit ${p.name}`) => `<a class="button button-dark" href="${p.domain}" target="_blank" rel="noopener noreferrer">${label} ${arrow}</a>`;
 
 export const products = [
+  { slug: 'nexa-flow', name: 'Nexa Flow', category: 'Customer conversations & automation', summary: 'A shared inbox, useful customer context and connected WhatsApp workflows for your team.', domain: 'https://whatsapp.nexadly.com', color: '#dcebd2' },
   { slug: 'callvani', name: 'CallVani', category: 'AI voice & conversations', summary: 'Natural conversations. Thoughtful follow-ups. One connected calling workspace.', domain: 'https://callvani.com', color: '#e5ecb5' },
   { slug: 'adgrowly', name: 'Adgrowly', category: 'Local visibility & growth', summary: 'Bring your Google Business Profiles, content and customer reviews into focus.', domain: 'https://adgrowly.ca', color: '#dcf0db' },
   { slug: 'swiftupi', name: 'SwiftUPI', category: 'UPI links & collection management', summary: 'Bring payment links, order-specific UPI QR requests and collection records into one organised workflow.', domain: 'https://swiftupi.com', color: '#c9e9e7' },
@@ -26,6 +27,7 @@ export const products = [
 ];
 
 const details = {
+  "nexa-flow": {"headline": "Every conversation.\nA clearer next step.", "description": "Nexa Flow connects your team's WhatsApp conversations, customer context, campaigns and supported commerce workflows in one workspace.", "intro": "Bring the customer conversation into focus.", "introText": "Give your team a shared view of enquiries and follow-ups. Connect the systems you use, review each workflow and keep a human handoff available.", "featureHeading": "Useful context.\nThoughtful actions.", "features": [["message", "A shared customer inbox", "Review conversations and assign the right teammate without losing the customer context.", ["Shared inbox", "Team assignment"]], ["nodes", "Customer automation", "Prepare chatbots and follow-ups around your business process and supported triggers.", ["Visual workflows", "Human handoff"]], ["bag", "Connected commerce", "Connect supported stores and help customers with order enquiries and relevant updates.", ["Shopify setup", "WooCommerce setup"]], ["chart", "Campaigns with visibility", "Choose an appropriate audience, review the template and inspect recorded delivery outcomes.", ["Template review", "Attempt history"]]], "workflowTitle": "Start small.\nMake the next step clear.", "workflowText": "Connect the intended business account, prepare a useful workflow and verify the customer journey before relying on automation.", "workflow": [["Connect the workspace", "Check the selected WhatsApp account, phone registration and provider eligibility."], ["Prepare the journey", "Choose supported triggers and content, with explicit human review where needed."], ["Test the experience", "Use an agreed test recipient and verify outbound delivery and the returning reply."]], "useTitle": "Built around real customer questions.", "uses": [["E-commerce support", "Bring the connected order context into the conversation."], ["Bookings and enquiries", "Help the team follow a service or appointment request."], ["Customer campaigns", "Send relevant updates to an appropriate, permission-based audience."]], "note": "Provider approvals, number eligibility and connected systems affect availability. The Ads Agent is a concept preview; this page does not claim advertising publication is live.", "faqs": [["Is this the same as CallVani?", "No. Nexa Flow focuses on customer messaging and supported WhatsApp workflows. CallVani is a separate voice product with its own setup."], ["Does a corporate project include a subscription?", "No. Nexadly services are scoped separately from product plans."], ["Is Meta partner status guaranteed?", "No. Account verification and app permissions are distinct from formal partner designation. Review the current provider status in the product."]]},
   callvani: {
     headline: 'Better conversations.\nSmarter next steps.',
     description: 'Give your business a voice that listens. CallVani brings AI calling, lead qualification and follow-ups together to help your team move every conversation forward.',
@@ -158,13 +160,15 @@ const details = {
 };
 
 const waveform = '<span></span>'.repeat(25);
-const brandMark = (slug) => `<span class="px-brand-mark px-mark-${slug}" aria-hidden="true">${slug === 'callvani' ? icon('voice') : slug === 'adgrowly' ? icon('chart') : slug === 'chair-manage' ? 'cm' : 's'}</span>`;
+const brandMark = (slug) => `<span class="px-brand-mark px-mark-${slug}" aria-hidden="true">${slug === 'callvani' ? icon('voice') : slug === 'adgrowly' ? icon('chart') : slug === 'chair-manage' ? 'cm' : slug === 'nexa-flow' ? 'N' : 's'}</span>`;
 
 export function productVisual(slug, compact = false, salonExample = false) {
   const p = products.find((item) => item.slug === slug);
   if (!p) return '';
   let art = '';
-  if (slug === 'callvani') {
+  if (slug === 'nexa-flow') {
+    art = `<div class="nx-exp-card nx-exp-card-main" style="width:88%;padding:24px"><div class="nx-exp-window"><b>N</b><span>NEXA FLOW</span><i>Illustration</i></div><h2>A conversation, connected.</h2><div class="nx-exp-chat">Hi! Can you help with my order?</div><div class="nx-exp-chat nx-exp-reply">Your team has the context.<br>Choose the next action.</div></div>`;
+  } else if (slug === 'callvani') {
     art = `<div class="px-orbit px-orbit-one"></div><div class="px-orbit px-orbit-two"></div><div class="px-voice-orb">${icon('voice')}</div><div class="px-floating px-call-state"><span class="px-status-dot"></span><span>Natural conversations</span><small>Hindi · English · more</small></div><div class="px-floating px-wave-panel"><div class="px-panel-label">The conversation, connected</div><div class="px-wave">${waveform}</div><div class="px-mini-row"><span>Listen</span><span>Understand</span><span>Follow up</span></div></div><div class="px-floating px-action-chip">${icon('nodes')} <span>Context for your team</span><b>↗</b></div>`;
   } else if (slug === 'adgrowly') {
     const cells = Array.from({ length: 25 }, (_, i) => `<i class="px-map-dot ${[6, 7, 8, 11, 13, 16, 17, 18].includes(i) ? 'px-map-mid' : ''} ${i === 12 ? 'px-map-center' : ''}">${i === 12 ? icon('location') : ''}</i>`).join('');
