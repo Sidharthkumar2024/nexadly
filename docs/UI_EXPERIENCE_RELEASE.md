@@ -11,3 +11,9 @@ Lipi Now is included in the six-product directory, menus, footer, homepage featu
 ## Validation
 
 Corporate private and public builds and metadata/link checks passed. Mobile 375px and desktop 1440px layouts were inspected. The product menu and Lipi Now detail navigation worked, with no horizontal overflow in the inspected views. Homepage contains three owned videos. Preview remains noindex. These are local and source results, not production deployment.
+
+## Brand restoration and product journal follow-up
+
+Restored the original Nexadly ribbon logo in corporate header/footer and the official mark in the Nexa Flow public lockup. Product cards again include their original illustrative visuals, with matched card heights, gentle depth and reduced-motion-safe hover feedback.
+
+Added six original full-length guides, one for each product, through `src/productJournal.mjs`. All six appear on the homepage and Blog & guides index, link to their product pages and are included in the public sitemap with article metadata. Existing general guides are retained. Copy explains workflows and dependencies without asserting untested provider or hardware acceptance. Corporate checks passed for 63 HTML pages and 7,324 internal links/assets. Desktop product tiles measured equal height; inspected homepage and Lipi Now article reflowed at 375px without horizontal overflow.
