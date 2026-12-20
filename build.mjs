@@ -26,7 +26,7 @@ function renderPage(path,page,config){
  return html.replace(stylesheetLink,`<link rel="stylesheet" href="/enhancements.css?v=${stylesheetVersion}">`);
 }
 const output=review?'review-dist':'dist';
-const routes={'/':{title:'Website Development, Software & Automation | Nexadly',description:'Nexadly builds business websites, Shopify stores and custom software, with AI automation and digital marketing services. Discuss your next project with our team.',body:home()},'/products/':productIndex(),...Object.fromEntries(products.map(p=>[`/products/${p.slug}/`,renderProduct(p.slug)])),...pages,...(review?reviewLegalPages:legalPages)};
+const routes={'/':{title:'Shopify, WooCommerce & Software Development | Nexadly',description:'Nexadly builds Shopify and WooCommerce projects, business websites and custom software. Explore Nexa Flow WhatsApp automation and scoped development services.',body:home()},'/products/':productIndex(),...Object.fromEntries(products.map(p=>[`/products/${p.slug}/`,renderProduct(p.slug)])),...pages,...(review?reviewLegalPages:legalPages)};
 await rm(output,{recursive:true,force:true});await mkdir(output,{recursive:true});await cp('public',output,{recursive:true});
 for(const [path,page] of Object.entries(routes)){const dir=output+path;await mkdir(dir,{recursive:true});await writeFile(dir+'index.html',renderPage(path,page,config));}
 await writeFile(output+'/404.html',renderPage('/404/',{title:'Page not found',description:'Find your way back to Nexadly.',body:'<section class="page-hero container"><p class="eyebrow">404 / A DIFFERENT DIRECTION</p><h1>Let’s get you<br>back on track.</h1><p class="lead">The page you are looking for is not here.</p><a class="button button-dark" href="/">Back to Nexadly →</a></section>'},config));

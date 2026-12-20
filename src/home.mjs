@@ -2,7 +2,7 @@ import {homeExperience} from './experience.mjs';
 import {arrow,arrowUp,icon} from './ui.mjs';
 import {products,productVisual} from './products.mjs';
 export const serviceList = [
- ['Website & Shopify development','Corporate websites, Shopify stores and thoughtful digital experiences built around your customers.','website-development','code'],
+ ['Website & e-commerce development','Corporate websites, Shopify and WooCommerce projects built around your customers and a clearly agreed scope.','website-development','code'],
  ['AI & business automation','Connect AI assistants, customer enquiries and routine tasks with the systems your team uses.','ai-development-automation','spark'],
  ['Digital marketing','Plan search, advertising and content around your audience, landing pages and measurement.','digital-marketing','chart'],
  ['SaaS & custom software','Purpose-built platforms that work the way your business does.','saas-development','grid'],
