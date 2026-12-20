@@ -5,7 +5,7 @@ import {productJournalSection} from './productJournal.mjs';
 export function homeExperience({products,serviceList,productGrid}) {
 return `${showcase(products,`<div class="container nx-exp-hero-grid">
  <div><p class="eyebrow">NEXADLY &nbsp; / &nbsp; DESIGN &amp; DEVELOPMENT</p>
- <h1>Websites that<br> bring in <em>orders.</em></h1>
+ <h2 class="nx-web-title">Websites that<br> bring in <em>orders.</em></h2>
  <p class="nx-exp-lead">We build business websites, Shopify and WooCommerce stores, and the tools your team uses after checkout.</p>
  <div class="nx-exp-actions"><a class="button button-dark" href="/services/website-development/">Website development ↗</a><a class="button nx-exp-outline" href="#products">Our products ↓</a></div>
  <p class="nx-exp-caption"><a href="/resources/website-development-brief/">Planning a new website? Read the checklist ↗</a></p></div>
@@ -13,7 +13,7 @@ return `${showcase(products,`<div class="container nx-exp-hero-grid">
    <div class="nx-shop-window">
     <div class="nx-shop-bar"><i></i><i></i><i></i><strong>SIDHITA &nbsp; / &nbsp; SAMPLE STORE</strong></div>
     <div class="nx-shop-grid">
-      <img id="shop-image" src="/media/olive-utility-hoodie.png" alt="Olive utility hoodie" width="340" height="380" fetchpriority="high">
+      <img id="shop-image" src="/media/olive-utility-hoodie.png" alt="Olive utility hoodie" width="340" height="380" loading="lazy">
       <div><small>OUTERWEAR</small><h2 id="shop-item" aria-live="polite">Utility hoodie</h2>
       <p id="shop-colour">Olive</p><div class="nx-swatches" aria-label="Choose a hoodie">
         <button type="button" data-item="Utility hoodie" data-colour="Olive" data-image="/media/olive-utility-hoodie.png" aria-pressed="true" aria-label="Show olive utility hoodie"></button>

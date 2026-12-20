@@ -10,15 +10,16 @@ const stories = {
 };
 
 export function showcase(products, storefront) {
-  const labels = ['Website development', ...products.map(p=>p.name)];
-  return `<section class="nx-exp-hero nx-stage" aria-roledescription="carousel" aria-label="Explore Nexadly">
-    <div class="nx-slide" role="group" aria-label="1 of ${labels.length} · Website development">${storefront}</div>
-    ${products.map(({slug,name},i)=>{
+  const ordered = [...products].sort((a,b)=>Number(b.slug==='nexa-flow')-Number(a.slug==='nexa-flow'));
+  const labels = [...ordered.map(p=>p.name), 'Website development'];
+  return `<section class="nx-exp-hero nx-stage" aria-roledescription="carousel" aria-label="Explore Nexadly" data-story="${ordered[0].slug}">
+    ${ordered.map(({slug,name},i)=>{
       const [title,accent,body,start,finish]=stories[slug];
-      return `<div hidden class="nx-slide" data-story="${slug}" role="group" aria-label="${i+2} of ${labels.length} · ${name}">
+      const heading=i===0?'h1':'h2';
+      return `<div${i===0?'':' hidden'} class="nx-slide" data-story="${slug}" role="group" aria-label="${i+1} of ${labels.length} · ${name}">
         <div class="container nx-exp-hero-grid">
           <div><p class="nx-kicker">${mark(slug)} ${name}</p>
-            <h2>${title} <em>${accent}</em></h2>
+            <${heading}>${title} <em>${accent}</em></${heading}>
             <p class="nx-exp-lead">${body}</p>
             <div class="nx-exp-actions"><a class="button button-dark" href="/products/${slug}/">Explore product ↗</a><a class="button nx-exp-outline" href="/products/${slug}/#tour">Watch tour ▶</a></div>
           </div>
@@ -28,6 +29,7 @@ export function showcase(products, storefront) {
           </div>
         </div></div>`;
     }).join('')}
+    <div hidden class="nx-slide" role="group" aria-label="${labels.length} of ${labels.length} · Website development">${storefront}</div>
     <div class="nx-pager" hidden>
       <button type="button" aria-label="Previous slide" data-back>←</button>
       <span class="nx-count">01 / 0${labels.length}</span>
