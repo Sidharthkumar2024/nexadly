@@ -12,7 +12,7 @@ const sectionNames = {
   privacy: 'Privacy Policy', terms: 'Terms and Conditions', cookies: 'Cookie Policy', 'refund-cancellation': 'Refund and Cancellation Policy', 'data-deletion': 'Data Deletion Policy', 'privacy-policy': 'Privacy Policy',
   'terms-and-conditions': 'Terms and Conditions', 'terms-of-service': 'Terms of Service',
 };
-const productNames = { 'lipi-now': 'Lipi Now', 'nexa-flow': 'Nexa Flow', callvani: 'CallVani', adgrowly: 'Adgrowly', swiftupi: 'SwiftUPI', 'chair-manage': 'ChairManage' };
+const productNames = { 'lipi-now': 'Lipi Now', 'nexa-flow': 'Nexadly WhatsApp', callvani: 'CallVani', adgrowly: 'Adgrowly', swiftupi: 'SwiftUPI', 'chair-manage': 'ChairManage' };
 const cleanText = (value = '') => String(value).replace(/\s+/g, ' ').trim();
 const shortTitle = (page) => cleanText(page.seo?.name || page.title?.split(/\s[|—]\s/)[0]);
 const absolute = (path, origin) => new URL(path, `${origin}/`).href;
@@ -109,6 +109,15 @@ export function renderSeo(path, page, config) {
         provider: { '@id': organizationId },
         ...(page.seo?.areaServed ? { areaServed: page.seo.areaServed.map(name => ({ '@type': 'Country', name })) } : {}),
         mainEntityOfPage: { '@id': pageId },
+      });
+    }
+    const product = path.match(/^\/products\/([^/]+)\/$/);
+    if (product && productNames[product[1]]) {
+      webpage.mainEntity = { '@id': `${canonical}#software` };
+      graph.push({
+        '@type': 'SoftwareApplication', '@id': webpage.mainEntity['@id'],
+        name: productNames[product[1]], applicationCategory: 'BusinessApplication',
+        description, url: canonical, publisher: { '@id': organizationId }, mainEntityOfPage: { '@id': pageId },
       });
     }
     if (isArticle) {

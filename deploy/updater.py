@@ -40,7 +40,7 @@ REQUEST_TIMEOUT = 15
 DOWNLOAD_DEADLINE = 60
 SHA_RE = re.compile(r"[0-9a-f]{40}\Z")
 HASH_RE = re.compile(r"[0-9a-f]{64}\Z")
-ALLOWED_EXTENSIONS = {".html", ".css", ".js", ".svg", ".png", ".jpg",
+ALLOWED_EXTENSIONS = {".mp4", ".html", ".css", ".js", ".svg", ".png", ".jpg",
                       ".jpeg", ".webp", ".avif", ".ico", ".woff", ".woff2"}
 TEXT_EXTENSIONS = {".html", ".css", ".js", ".svg", ".xml", ".txt"}
 FORBIDDEN_PARTS = {"src", "deploy", "legal-drafts", "review-dist", "node_modules",

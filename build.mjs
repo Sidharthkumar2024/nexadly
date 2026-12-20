@@ -20,13 +20,18 @@ for(const path of [DEFAULT_SOCIAL_IMAGE,ORGANIZATION_LOGO]){
 const config={...createSiteConfig(),images};
 const stylesheetLink='<link rel="stylesheet" href="/enhancements.css">';
 const stylesheetVersion=createHash('sha256').update(await readFile('public/enhancements.css')).digest('hex');
+const revisions=new Map();
+for(const asset of ['/experience.css','/experience.js','/media/nexadly-product-film.mp4','/media/nexadly-product-film-poster.jpg']){
+ revisions.set(asset,createHash('sha256').update(await readFile('public'+asset)).digest('hex').slice(0,12));
+}
 function renderPage(path,page,config){
- const html=shell(path,page,config);
+ let html=shell(path,page,config);
+ for(const [asset,revision] of revisions)html=html.replaceAll('"'+asset+'"','"'+asset+'?v='+revision+'"');
  if(html.split(stylesheetLink).length!==2)throw new Error('Expected exactly one enhancements stylesheet link.');
  return html.replace(stylesheetLink,`<link rel="stylesheet" href="/enhancements.css?v=${stylesheetVersion}">`);
 }
 const output=review?'review-dist':'dist';
-const routes={'/':{title:'Shopify, WooCommerce & Software Development | Nexadly',description:'Nexadly builds Shopify and WooCommerce projects, business websites and custom software. Explore Nexa Flow WhatsApp automation and scoped development services.',body:home()},'/products/':productIndex(),...Object.fromEntries(products.map(p=>[`/products/${p.slug}/`,renderProduct(p.slug)])),...pages,...(review?reviewLegalPages:legalPages)};
+const routes={'/':{title:'Website Development, Shopify & WooCommerce | Nexadly',description:'Nexadly designs business websites and online stores in New Delhi. Explore Shopify and WooCommerce development, WhatsApp automation and custom software.',body:home()},'/products/':productIndex(),...Object.fromEntries(products.map(p=>[`/products/${p.slug}/`,renderProduct(p.slug)])),...pages,...(review?reviewLegalPages:legalPages)};
 await rm(output,{recursive:true,force:true});await mkdir(output,{recursive:true});await cp('public',output,{recursive:true});
 for(const [path,page] of Object.entries(routes)){const dir=output+path;await mkdir(dir,{recursive:true});await writeFile(dir+'index.html',renderPage(path,page,config));}
 await writeFile(output+'/404.html',renderPage('/404/',{title:'Page not found',description:'Find your way back to Nexadly.',body:'<section class="page-hero container"><p class="eyebrow">404 / A DIFFERENT DIRECTION</p><h1>Let’s get you<br>back on track.</h1><p class="lead">The page you are looking for is not here.</p><a class="button button-dark" href="/">Back to Nexadly →</a></section>'},config));

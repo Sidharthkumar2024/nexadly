@@ -11,7 +11,7 @@ import tarfile
 
 ORIGIN = 'https://nexadly.com'
 POLICIES = ('privacy', 'terms', 'cookies', 'refund-cancellation', 'data-deletion')
-ALLOWED = {'.html', '.css', '.js', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.ico', '.woff', '.woff2', '.txt', '.xml'}
+ALLOWED = {'.mp4', '.html', '.css', '.js', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.ico', '.woff', '.woff2', '.txt', '.xml'}
 EXCLUDED = {'assets/hero-prompt.txt'}
 
 
