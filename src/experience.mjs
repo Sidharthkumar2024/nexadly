@@ -20,7 +20,7 @@ return `${showcase(products,`<div class="container nx-exp-hero-grid">
         <button type="button" data-item="Travel hoodie" data-colour="Charcoal" data-image="/media/charcoal-travel-hoodie.webp" aria-pressed="false" aria-label="Show charcoal travel hoodie"></button>
       </div></div>
     </div></div>
-    <a class="nx-shop-chat" href="#shop-film"><span>▶</span><div><strong>Where’s my order?</strong><small>Watch the WhatsApp demo · 24s</small></div></a>
+    <a class="nx-shop-chat" href="#shop-film"><span>▶</span><div><strong>Where’s my order?</strong><small>Watch the English walkthrough · 37s</small></div></a>
  </div>
 </div>`)}
 <section class="nx-exp-strip" aria-label="Product family"><div class="container">${products.map(p=>`<a href="/products/${p.slug}/">${mark(p.slug)}${p.name}<span>↗</span></a>`).join('')}</div></section>
