@@ -1,0 +1,3 @@
+# Approved implementation choices
+
+The skill recommends a minimal grid and subtle motion. Use Inter for headings and body rather than its optional display-serif pairing. Preserve Nexadly's green identity with warm off-white surfaces, dark text, plain wordmarks and functional links. Avoid decorative glass, floating blobs, unverified statistics and endorsement badges. Show product purpose and account boundaries before visual ornament. Product cards share padding and type scales, with no fabricated product screenshots. Original owned videos are user-controlled and preload none. Lipi Now is a local print-pickup and shop-operations product, based on https://lipinow.com/ inspected on 2026-12-20; compatibility and current plans remain on the product site.
