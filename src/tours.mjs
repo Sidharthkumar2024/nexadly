@@ -38,7 +38,7 @@ const chapters = {
 };
 
 export function mark(slug) {
-  const extension = ['callvani','chair-manage','swiftupi'].includes(slug) ? 'svg' : 'png';
+  const extension = ['nexa-flow', 'adgrowly'].includes(slug) ? 'webp' : slug === 'lipi-now' ? 'png' : 'svg';
   return `<img class="nx-real-mark" width="38" height="38" alt="" src="/media/marks/${slug}.${extension}">`;
 }
 export function tour(p) {

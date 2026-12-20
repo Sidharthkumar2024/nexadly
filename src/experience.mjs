@@ -13,11 +13,11 @@ return `${showcase(products,`<div class="container nx-exp-hero-grid">
    <div class="nx-shop-window">
     <div class="nx-shop-bar"><i></i><i></i><i></i><strong>SIDHITA &nbsp; / &nbsp; SAMPLE STORE</strong></div>
     <div class="nx-shop-grid">
-      <img id="shop-image" src="/media/olive-utility-hoodie.png" alt="Olive utility hoodie" width="340" height="380" loading="lazy">
+      <img id="shop-image" src="/media/olive-utility-hoodie.webp" alt="Olive utility hoodie" width="340" height="380" fetchpriority="low">
       <div><small>OUTERWEAR</small><h2 id="shop-item" aria-live="polite">Utility hoodie</h2>
       <p id="shop-colour">Olive</p><div class="nx-swatches" aria-label="Choose a hoodie">
-        <button type="button" data-item="Utility hoodie" data-colour="Olive" data-image="/media/olive-utility-hoodie.png" aria-pressed="true" aria-label="Show olive utility hoodie"></button>
-        <button type="button" data-item="Travel hoodie" data-colour="Charcoal" data-image="/media/charcoal-travel-hoodie.png" aria-pressed="false" aria-label="Show charcoal travel hoodie"></button>
+        <button type="button" data-item="Utility hoodie" data-colour="Olive" data-image="/media/olive-utility-hoodie.webp" aria-pressed="true" aria-label="Show olive utility hoodie"></button>
+        <button type="button" data-item="Travel hoodie" data-colour="Charcoal" data-image="/media/charcoal-travel-hoodie.webp" aria-pressed="false" aria-label="Show charcoal travel hoodie"></button>
       </div></div>
     </div></div>
     <a class="nx-shop-chat" href="#shop-film"><span>▶</span><div><strong>Where’s my order?</strong><small>Watch the WhatsApp demo · 24s</small></div></a>
