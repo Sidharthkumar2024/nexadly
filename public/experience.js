@@ -13,3 +13,17 @@ swatches.forEach(button => button.addEventListener('click', () => {
     gsap.fromTo(image, {y: 10, opacity: .55}, {y: 0, opacity: 1, duration: .32, overwrite: true});
   }
 }));
+
+document.querySelectorAll('.nx-guide').forEach(section => {
+  const video=section.querySelector('video');
+  const chapters=Array.from(section.querySelectorAll('[data-seek]'));
+  chapters.forEach(button=>button.addEventListener('click',()=>{
+    const target=Number(button.dataset.seek);
+    if(video.readyState>=1) video.currentTime=target;
+    else video.addEventListener('loadedmetadata',()=>{video.currentTime=target;},{once:true});
+    video.play().catch(()=>video.focus());
+  }));
+  video.addEventListener('timeupdate',()=>{
+    chapters.forEach((button,index)=>button.setAttribute('aria-current',String(index===Math.min(3, Math.floor(video.currentTime/4)))));
+  });
+});

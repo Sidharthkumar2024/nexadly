@@ -60,3 +60,21 @@
 body:has([data-nx-webchat-launcher]) .nx-support-launcher,
 body:has(#nx-support:not([hidden])) [data-nx-webchat-launcher]{display:none!important}
 @media(max-width:600px){[data-nx-webchat-launcher]{transform:scale(.8);transform-origin:bottom right}}
+
+.nx-real-mark{display:inline-block;vertical-align:middle;width:38px;height:38px;object-fit:contain;border-radius:9px;background:white;padding:2px}
+.nx-exp-strip>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.nx-exp-strip a,.nx-product-catalog h3 a{display:flex;align-items:center;gap:10px}
+.nx-exp-strip a{font-size:15px;line-height:1.25}
+.nx-guide{display:grid;grid-template-columns:2fr 3fr;gap:clamp(24px,5vw,74px);align-items:center}
+.nx-guide h2{font-size:clamp(32px,3.5vw,56px);line-height:1.08;letter-spacing:-.04em;margin-block:15px}
+.nx-guide video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;border:1px solid #d7e7df;box-shadow:0 22px 55px #10271314}
+.nx-guide-chapters{display:grid;gap:6px;margin-top:20px}
+.nx-guide-chapters button{display:flex;gap:16px;align-items:center;padding:14px;background:#f5f7f2;border:1px solid transparent;border-radius:10px;text-align:left;font:inherit;color:#1a3527;cursor:pointer}
+.nx-guide-chapters button span{font:13px monospace;color:#3c6747}
+.nx-guide-chapters button:is(:hover,[aria-current=true]){background:#e4f3c8;border-color:#a4c577}
+.nx-local-stories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.nx-local-stories article{padding:28px;border-radius:18px;background:#f4f7ed;display:flex;flex-direction:column;gap:16px}
+.nx-local-stories small{font-size:13px;color:#476344}
+.nx-local-stories a{font-weight:650;margin-top:auto}
+.verified-socials a{display:inline-grid;place-items:center;min-width:44px;min-height:44px}
+@media(max-width:800px){.nx-guide,.nx-local-stories{grid-template-columns:1fr}.nx-exp-strip>div{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-exp-strip a{font-size:13px;gap:6px}.nx-exp-strip .nx-real-mark{width:27px;height:27px}}
