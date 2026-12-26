@@ -50,7 +50,7 @@ After that launch is approved and routed, set `SITE_ORIGIN=https://nexadly.com` 
 
 ## Design and assets
 
-Preserve the approved olive/lime ribbon logo, TM, company subtitle and original brand tagline. The logo PNG files in `public/assets/` were generated from the user's reference with the built-in image generation tool; prompts are retained in `branding/ribbon-logo-prompts.md`. Earlier SVG artwork is retained as history but is not the active site branding.
+Preserve the approved olive/lime ribbon logo, TM, company subtitle and original brand tagline. On 26 December 2026 the owner asked for a single N: the ribbon N now begins the word (`nexadly-logo-header.webp`, `nexadly-logo-full.png`), on a transparent background. Earlier ribbon files stay as source and are not published. The logo PNG files in `public/assets/` were generated from the user's reference with the built-in image generation tool; prompts are retained in `branding/ribbon-logo-prompts.md`. Earlier SVG artwork is retained as history but is not the active site branding.
 
 The original glass hero image and labelled product concepts are illustrative, not office photographs, client work or live product data. Motion includes scroll reveals, hover transitions and reduced-motion support. Navigation, forms and product links support keyboard interaction; review desktop and mobile layouts after structural changes.
 

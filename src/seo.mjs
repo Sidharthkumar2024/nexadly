@@ -4,7 +4,7 @@ import {companyAddress} from './company.mjs';
 export const PRODUCTION_ORIGIN = 'https://nexadly.com';
 export const PREVIEW_ORIGIN = 'https://nexadly-digital.sidharthkumar2028.chatgpt.site';
 export const DEFAULT_SOCIAL_IMAGE = '/assets/nexadly-share.png';
-export const ORGANIZATION_LOGO = '/assets/nexadly-ribbon-logo.png';
+export const ORGANIZATION_LOGO = '/assets/nexadly-logo-full.png';
 const collectionPaths = new Set(['/services/', '/products/', '/solutions/', '/industries/', '/resources/']);
 const sectionNames = {
   services: 'Services', products: 'Products', solutions: 'Solutions', industries: 'Industries',

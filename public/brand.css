@@ -1,10 +1,10 @@
-/* Keep the approved transparent ribbon artwork integrated with the header. */
+/* One ribbon N begins the name; the artwork has no background of its own. */
 .brand{display:block;flex-shrink:0;line-height:0;white-space:normal;letter-spacing:normal}
 .brand-logo{display:block;width:100%;height:auto;object-fit:contain}
-.site-header .brand{width:180px;padding:0}
+.site-header .brand{width:156px;padding:0}
 .site-header .nav-wrap{height:76px}
 /* Preserve the artwork's exact colors; soften the full header behind it. */
-@media(min-width:1001px) and (max-width:1200px){.site-header .brand{width:175px}.nav-wrap{gap:15px}#main-nav{gap:12px;font-size:13px}}
+@media(min-width:1001px) and (max-width:1200px){.site-header .brand{width:150px}.nav-wrap{gap:15px}#main-nav{gap:12px;font-size:13px}}
 @media(max-width:1000px){#main-nav{top:75px;max-height:calc(100svh - 76px)}}
-@media(max-width:700px){.site-header .nav-wrap{height:64px}.site-header .brand{width:168px}#main-nav{top:63px;max-height:calc(100svh - 64px)}}
-@media(max-width:480px){.nav-cta{display:none}.site-header .brand{width:168px}.nav-wrap{gap:16px}}
+@media(max-width:700px){.site-header .nav-wrap{height:64px}.site-header .brand{width:142px}#main-nav{top:63px;max-height:calc(100svh - 64px)}}
+@media(max-width:480px){.nav-cta{display:none}.site-header .brand{width:142px}.nav-wrap{gap:16px}}
