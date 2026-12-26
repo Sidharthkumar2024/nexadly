@@ -22,7 +22,7 @@ const config={...createSiteConfig(),images};
 const stylesheetLink='<link rel="stylesheet" href="/enhancements.css">';
 const stylesheetVersion=createHash('sha256').update(await readFile('public/enhancements.css')).digest('hex');
 const revisions=new Map();
-for(const asset of ['/experience.css','/redesign.css','/experience.js','/media/nexadly-product-film.mp4','/media/nexadly-product-film-poster.jpg']){
+for(const asset of ['/experience.css','/redesign.css','/experience.js','/media/nexadly-product-film-poster.jpg']){
  revisions.set(asset,createHash('sha256').update(await readFile('public'+asset)).digest('hex').slice(0,12));
 }
 const policy=new Set(Object.keys(legalPages));
