@@ -162,7 +162,7 @@ if(document.documentElement.classList.contains('has-intro')){
   const box=document.querySelector('.intro'),hold=document.querySelector('.hx-hold'),hero=hold.firstElementChild,button=box.querySelector('button'),root=document.documentElement;let art,done=false;
   hero.style.top=hold.offsetTop+'px';scrollTo(0,0);
   const length=()=>hold.offsetHeight-hero.offsetHeight;
-  const move=()=>{const p=Math.min(1,scrollY/length()),out=Math.max(0,(p-.35)/.55);art?.through(p);box.style.setProperty('--out',Math.min(1,out));if((p>=1)!==done){done=p>=1;box.style.visibility=done?'hidden':'';root.classList.toggle('intro-open',done);art?.rest(!done);}};
+  const move=()=>{const p=Math.min(1,scrollY/length()),out=Math.max(0,(p-.35)/.55);art?.through(p);box.style.setProperty('--out',Math.min(1,out));box.style.setProperty('--tag',Math.min(1,p/.3));if((p>=1)!==done){done=p>=1;box.style.visibility=done?'hidden':'';root.classList.toggle('intro-open',done);art?.rest(!done);}};
   const open=()=>scrollTo({top:length()+1,behavior:'smooth'});
   addEventListener('scroll',move,{passive:true});button.addEventListener('click',open);
   // Reaching past the button with the keyboard opens the page at once.
