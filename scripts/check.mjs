@@ -87,7 +87,8 @@ for(const file of files){
   if(/swiftupi\.ca/.test(html))errors.push(`${name}: incorrect SwiftUPI domain`);
   if(!review&&html.includes('data-legal-review="true"'))errors.push(`${name}: legal draft leaked into publication output`);
   if(/(?:company registered in|registered company in|our business is registered|is registered in India)/i.test(html))errors.push(`${name}: unverified incorporation claim`);
-  if(/₹|\bINR\b|\bCAD\b/.test(html))errors.push(`${name}: non-USD corporate pricing`);
+  // Products publish their own prices in their own currency; services stay in USD.
+  if(/₹|\bINR\b|\bCAD\b/.test(html.replace(/<(p|h2)[^>]*data-product-price[^>]*>.*?<\/\1>/g,'')))errors.push(`${name}: non-USD corporate pricing`);
   if(/\bCanada\b|\bCanadian\b|\bUnited States\b|\bNorth America(?:n)?\b|\bUSA\b|\bthe US\b/.test(html))errors.push(`${name}: removed geographic targeting remains`);
   unique(decode(html.match(/<title>([^<]+)<\/title>/)?.[1]),titles,name,'title');
   unique(meta(html,'description'),descriptions,name,'description');

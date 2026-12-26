@@ -167,12 +167,15 @@ if(document.documentElement.classList.contains('has-intro')){
   addEventListener('scroll',move,{passive:true});button.addEventListener('click',open);
   // Reaching past the button with the keyboard opens the page at once.
   document.addEventListener('focusin',e=>{if(!done&&!box.contains(e.target))scrollTo({top:length()+1,behavior:'instant'});});
-  import('/word.js').then(m=>m.word(box.querySelector('canvas'),{lines:w=>w<700?['Next Generation','Advertising & Software','Company']:['Next Generation Advertising & Software Company']})).then(a=>{art=a;move();}).catch(()=>{root.classList.remove('has-intro');});
+  import('/word.js').then(m=>m.word(box.querySelector('canvas'),{lines:w=>w<700?['Next-Gen Advertising.','Smart Software.','Real Growth.']:['Next-Gen Advertising. Smart Software. Real Growth.']})).then(a=>{art=a;move();}).catch(()=>{root.classList.remove('has-intro');});
 }
 document.querySelectorAll('.ft-word').forEach(box=>new IntersectionObserver((es,seen)=>{if(!es.some(e=>e.isIntersecting))return;seen.disconnect();import('/word.js').then(m=>m.word(box.firstElementChild,{still:matchMedia('(prefers-reduced-motion: reduce)').matches,fill:1})).catch(()=>box.remove());},{rootMargin:'0px 0px -80px'}).observe(box));
 
-// Company numbers count up once when they come into view.
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;seen.unobserve(e.target);const n=Number(e.target.dataset.count),t0=performance.now();(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/1200));e.target.textContent=Math.round(n*(1-(1-k)**3))+(e.target.hasAttribute('data-plus')?'+':'');if(k<1)requestAnimationFrame(step);})(t0);}),{threshold:.6});document.querySelectorAll('[data-count]').forEach(x=>seen.observe(x));}
+// Company numbers: count up and play the small pictures each time they come into view.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const count=x=>{const n=Number(x.dataset.count),run=x.run=(x.run||0)+1,t0=performance.now();(function step(t){if(x.run!==run)return;const k=Math.min(1,Math.max(0,(t-t0)/1500));x.textContent=Math.round(n*(1-(1-k)**3))+(x.hasAttribute('data-plus')?'+':'');if(k<1)requestAnimationFrame(step);})(t0);};
+  document.querySelectorAll('[data-facts]').forEach(box=>{box.classList.add('cf-ready');new IntersectionObserver(([e])=>{const on=e.isIntersecting;if(on&&!box.classList.contains('cf-play')){box.classList.add('cf-play');box.querySelectorAll('[data-count]').forEach(count);}else if(!on)box.classList.remove('cf-play');},{threshold:.12}).observe(box);});
+}
 
 // Tabs: click, or use the arrow keys.
 function tabs(list,after){

@@ -66,3 +66,11 @@ The original glass hero image and labelled product concepts are illustrative, no
 - `public/`: deployed assets, styles and browser interaction code.
 - `build.mjs`: publication/review output isolation.
 - `scripts/check.mjs`: route, link, metadata, claim and draft-isolation checks.
+
+## Testimonials
+
+Edit `content/testimonials.json`. Fill in `quote`, `name`, `role` and `business` with words a customer has agreed to publish. Entries without a quote and a name appear only in the private preview; while there are none to publish, the public home page shows example situations instead.
+
+## Product prices
+
+Starting prices on product pages are copied from each product's own pricing page (`price` in `src/products.mjs`, with the date checked). Update both together.
