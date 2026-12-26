@@ -8,3 +8,4 @@ export const companyAddress = Object.freeze({
 });
 export const companyAddressText = 'D-13 KHNO.62/10/1, Nangli Vihar, Nangloi, New Delhi, Delhi 110041, India';
 export const companyAddressHtml = 'D-13 KHNO.62/10/1, Nangli Vihar, Nangloi<br>New Delhi, Delhi 110041, India';
+export const companyCin = 'U62099DC2026PTC476986';

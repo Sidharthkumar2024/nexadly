@@ -90,3 +90,75 @@ document.querySelectorAll('.nx-stage').forEach(stage => {
 document.querySelectorAll('.nx-clips video').forEach(clip=>clip.addEventListener('play',()=>{
   document.querySelectorAll('.nx-clips video').forEach(other=>{if(other!==clip)other.pause();});
 }));
+
+// Home: the points take the shape of the product you point at. Until then they go through the list.
+document.querySelectorAll('[data-launcher]').forEach(async box=>{
+  const rows=[...box.querySelectorAll('li')],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cloud,timer,shown=false,held=false;
+  const choose=row=>{rows.forEach(r=>r.toggleAttribute('data-on',r===row));cloud?.show(row.dataset.slug,getComputedStyle(row).getPropertyValue('--pop').trim());};
+  const next=()=>{clearInterval(timer);if(!still&&shown&&!held)timer=setInterval(()=>{if(!document.hidden)choose(rows[(rows.findIndex(r=>r.hasAttribute('data-on'))+1)%rows.length]);},3600);};
+  const hold=row=>{held=true;clearInterval(timer);if(!row.hasAttribute('data-on'))choose(row);};
+  rows.forEach(row=>{row.addEventListener('pointerenter',()=>hold(row));row.addEventListener('focusin',()=>hold(row));});
+  box.addEventListener('pointerleave',()=>{held=false;next();});
+  box.addEventListener('focusout',()=>{held=false;next();});
+  new IntersectionObserver(([e])=>{shown=e.isIntersecting;next();}).observe(box);
+  const canvas=box.querySelector('canvas');
+  try{const {shape}=await import('/shape.js');cloud=shape(canvas,{still});choose(rows.find(r=>r.hasAttribute('data-on')));}catch{canvas.parentElement.hidden=true;}
+});
+// Home: a line of dots shows where you are on the page.
+{
+  const parts=[...document.querySelectorAll('[data-stop]')];
+  if(parts.length){
+    const rail=document.createElement('nav');rail.className='stops';rail.setAttribute('aria-label','On this page');
+    parts.forEach((part,i)=>{part.id||='part-'+i;const a=document.createElement('a');a.href='#'+part.id;a.innerHTML='<span></span>';a.firstChild.textContent=part.dataset.stop;rail.append(a);});
+    document.body.append(rail);const links=[...rail.children];
+    const mark=()=>{const at=parts.findLastIndex(p=>p.getBoundingClientRect().top<innerHeight*.5);links.forEach((a,i)=>{a.toggleAttribute('data-past',i<=at);if(i===at)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});rail.toggleAttribute('data-bright',/cx|ix|closing-cta/.test(parts[Math.max(at,0)].className));};
+    let wait;addEventListener('scroll',()=>{wait||=requestAnimationFrame(()=>{wait=0;mark();});},{passive:true});mark();
+  }
+}
+// Home: choose a narrated film.
+document.querySelectorAll('[data-films]').forEach(box=>{
+  const video=box.querySelector('video'),link=box.querySelector('[data-film-link]');
+  box.querySelectorAll('[data-film]').forEach(button=>button.addEventListener('click',()=>{
+    const {film,name,title,link:href}=button.dataset;
+    box.querySelectorAll('[data-film]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    box.querySelector('[data-film-name]').textContent=name;box.querySelector('[data-film-title]').textContent=title;
+    link.href=href;link.textContent='Open '+name;
+    video.poster=`/media/films/${film}.jpg`;video.setAttribute('aria-label',name+': '+title);
+    const old=video.querySelector('track'),track=old.cloneNode();track.src=`/media/films/${film}.vtt`;old.replaceWith(track);
+    video.src=`/media/films/${film}.mp4`;video.play().catch(()=>{});
+  }));
+});
+
+// Short clips play only while they are on screen.
+{
+  const calm=matchMedia('(prefers-reduced-motion: reduce)');
+  const watch=new IntersectionObserver(es=>es.forEach(({target,isIntersecting})=>{if(isIntersecting&&!calm.matches)target.play().catch(()=>{});else target.pause();}),{threshold:.35});
+  document.querySelectorAll('video[data-loop]').forEach(v=>watch.observe(v));
+  // Items below the first screen rise into place once. Without JavaScript they are simply visible.
+  if(!calm.matches){
+    const seen=new IntersectionObserver(es=>es.forEach(({target,isIntersecting})=>{if(isIntersecting){target.classList.add('in');seen.unobserve(target);}}),{rootMargin:'0px 0px 12% 0px'});
+    document.querySelectorAll('.cx-list li,.wx-col li,.ex-chat p,.ex-list li,.ix li,.rx article,.qx details,.pg-card,.ft-products li,.nx-editorial-card,.nx-service-row,.px-feature-card,.lg-section li').forEach(el=>{
+      if(el.getBoundingClientRect().top<innerHeight)return;
+      el.classList.add('js-reveal');el.style.setProperty('--d',[...el.parentElement.children].indexOf(el)%6*70*(el.closest('.ex-chat')?4:1)+'ms');seen.observe(el);
+    });
+  }
+}
+
+// Line figures load when they come near the screen.
+{
+  const spots=document.querySelectorAll('[data-figure]');
+  if(spots.length){
+    const near=new IntersectionObserver(es=>es.forEach(({target,isIntersecting})=>{
+      if(!isIntersecting)return;near.unobserve(target);
+      import('/vendor/hairline.js').then(lib=>lib[target.dataset.figure](target,{play:!matchMedia('(prefers-reduced-motion: reduce)').matches})).catch(()=>target.remove());
+    }),{rootMargin:'300px'});
+    spots.forEach(s=>near.observe(s));
+  }
+}
+
+// Project steps light up as they pass the middle of the screen.
+{
+  const lit=new IntersectionObserver(es=>es.forEach(({target,isIntersecting,boundingClientRect:r})=>target.toggleAttribute('data-lit',isIntersecting||r.top<0)),{rootMargin:'-1px 0px -42% 0px'});
+  document.querySelectorAll('.tx li').forEach(s=>lit.observe(s));
+}

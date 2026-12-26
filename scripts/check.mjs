@@ -185,7 +185,7 @@ for(const service of requiredServices)if(!services.some(item=>item.name===servic
 const homeHtml=await readFile(join(root,'index.html'),'utf8');
 for(const {slug}of services){
   await stat(join(root,'services',slug,'index.html')).catch(()=>errors.push(`Service page missing: ${slug}`));
-  const footer=homeHtml.match(/<nav class="footer-service-directory"[\s\S]*?<\/nav>/)?.[0]||'';
+  const footer=homeHtml.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0]||'';
   if(!footer.includes(`/services/${slug}/`))errors.push(`Service directory missing: ${slug}`);
 }
 for(const path of policyPaths){

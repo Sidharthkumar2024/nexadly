@@ -38,6 +38,7 @@ const chapters = {
 };
 
 export function mark(slug) {
+  if (slug === 'khata-likho') return '<svg class="nx-real-mark" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#5a1230"/><path d="M11 8h14a3 3 0 0 1 3 3v19H13a3 3 0 0 1-3-3V9a1 1 0 0 1 1-1Z" fill="#ffc3d3"/><path d="M15 14h8M15 19h8M15 24h5" stroke="#5a1230" stroke-width="2" stroke-linecap="round"/></svg>';
   const extension = ['nexa-flow', 'adgrowly'].includes(slug) ? 'webp' : slug === 'lipi-now' ? 'png' : 'svg';
   return `<img class="nx-real-mark" width="38" height="38" alt="" src="/media/marks/${slug}.${extension}">`;
 }
