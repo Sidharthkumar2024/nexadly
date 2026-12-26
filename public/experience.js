@@ -162,12 +162,12 @@ if(document.documentElement.classList.contains('has-intro')){
   const box=document.querySelector('.intro'),hold=document.querySelector('.hx-hold'),hero=hold.firstElementChild,button=box.querySelector('button'),root=document.documentElement;let art,done=false;
   hero.style.top=hold.offsetTop+'px';scrollTo(0,0);
   const length=()=>hold.offsetHeight-hero.offsetHeight;
-  const move=()=>{const p=Math.min(1,scrollY/length()),out=Math.max(0,(p-.35)/.55);art?.through(p);box.style.setProperty('--out',Math.min(1,out));box.style.setProperty('--tag',Math.min(1,p/.3));if((p>=1)!==done){done=p>=1;box.style.visibility=done?'hidden':'';root.classList.toggle('intro-open',done);art?.rest(!done);}};
+  const move=()=>{const p=Math.min(1,scrollY/length()),out=Math.max(0,(p-.35)/.55);art?.through(p);box.style.setProperty('--out',Math.min(1,out));if((p>=1)!==done){done=p>=1;box.style.visibility=done?'hidden':'';root.classList.toggle('intro-open',done);art?.rest(!done);}};
   const open=()=>scrollTo({top:length()+1,behavior:'smooth'});
   addEventListener('scroll',move,{passive:true});button.addEventListener('click',open);
   // Reaching past the button with the keyboard opens the page at once.
   document.addEventListener('focusin',e=>{if(!done&&!box.contains(e.target))scrollTo({top:length()+1,behavior:'instant'});});
-  import('/word.js').then(m=>m.word(box.querySelector('canvas'))).then(a=>{art=a;move();}).catch(()=>{root.classList.remove('has-intro');});
+  import('/word.js').then(m=>m.word(box.querySelector('canvas'),{lines:w=>w<700?['Next Generation','Advertising & Software','Company']:['Next Generation Advertising & Software Company']})).then(a=>{art=a;move();}).catch(()=>{root.classList.remove('has-intro');});
 }
 document.querySelectorAll('.ft-word').forEach(box=>new IntersectionObserver((es,seen)=>{if(!es.some(e=>e.isIntersecting))return;seen.disconnect();import('/word.js').then(m=>m.word(box.firstElementChild,{still:matchMedia('(prefers-reduced-motion: reduce)').matches,fill:1})).catch(()=>box.remove());},{rootMargin:'0px 0px -80px'}).observe(box));
 
