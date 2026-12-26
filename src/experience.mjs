@@ -12,6 +12,7 @@ const chooser=[
  ['Bookings, billing and staff live in different notebooks','One calendar and counter for salons, spas, restaurants, gyms and cleaning businesses.','chair-manage'],
  ['We miss calls, or never call leads back','An AI voice agent answers, asks your questions and leaves notes for your team.','callvani'],
  ['We cannot tell which UPI payment is for which order','A payment link or QR for each order, with the record kept beside it.','swiftupi'],
+ ['We still write credit and payments in a notebook','A digital khata that shows who has paid and who still owes you.','khata-likho'],
  ['Customers queue at our print counter with pen drives','They upload from their phone and collect when it is ready.','lipi-now'],
 ];
 const serviceText={
@@ -55,16 +56,15 @@ const questions=[
 ];
 const bySlug=Object.fromEntries(lineup.map(p=>[p.slug,p]));
 
-const panel=p=>p.domain?`<article class="pp" id="product-${p.slug}" style="--ink:${p.ink};--pop:${p.pop}">
+const panel=p=>`<article class="pp${p.login?'':' pp-text'}" id="product-${p.slug}" style="--ink:${p.ink};--pop:${p.pop}">
   <div class="pp-copy"><p class="pp-name">${mark(p.slug)}${p.name}</p><h3>${p.line}</h3><p class="pp-sum">${p.summary}</p>
-   <ul class="pp-feats">${details[p.slug].features.slice(0,6).map(([,t,d])=>`<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ul>
-   <p class="pp-links"><a class="button pp-main" href="${p.domain}">Open ${p.name}</a><a class="button pp-ghost" href="${p.login}" aria-label="Log in to ${p.name}">Log in</a><a class="pp-more" href="/products/${p.slug}/" aria-label="${p.name}: all features and questions">All features and questions</a></p></div>
-  <div class="pp-film" aria-hidden="true"><video data-loop muted playsinline loop preload="none" poster="/media/shorts/${p.slug}.jpg" src="/media/shorts/${p.slug}.mp4"></video></div></article>`
- :`<article class="pp pp-soon" id="product-${p.slug}" style="--ink:${p.ink};--pop:${p.pop}"><div class="pp-copy"><p class="pp-name">${mark(p.slug)}${p.name}</p><h3>${p.line}</h3><p class="pp-sum">${p.summary}</p><p class="pp-links"><a class="button pp-main" href="${p.contact}">Tell me when it opens</a></p></div><p class="pp-stamp" aria-hidden="true">Coming soon</p></article>`;
+   <ul class="pp-feats">${(p.feats||details[p.slug].features.slice(0,6).map(([,t,d])=>[t,d])).map(([t,d])=>`<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ul>
+   <p class="pp-links"><a class="button pp-main" href="${p.domain}">Open ${p.name}</a>${p.login?`<a class="button pp-ghost" href="${p.login}" aria-label="Log in to ${p.name}">Log in</a><a class="pp-more" href="/products/${p.slug}/" aria-label="${p.name}: all features and questions">All features and questions</a>`:''}</p></div>
+  ${p.login?`<div class="pp-film" aria-hidden="true"><video data-loop muted playsinline loop preload="none" poster="/media/shorts/${p.slug}.jpg" src="/media/shorts/${p.slug}.mp4"></video></div>`:''}</article>`;
 
 export function homeExperience({products}){
-return `<section class="hx" data-stop="Products"><div class="container">
- <div class="hx-head"><h1>${'Software for the way your business runs.'.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ')}</h1><div><p>Products for WhatsApp, calls, bookings, reviews, payments and printing. And a team in India that builds the website, app or automation you can’t buy ready-made.</p><div class="hx-actions"><a class="button button-lime" href="/login/">Log in</a><a class="button hx-ghost" href="/contact/">Start a project</a></div></div></div>
+return `<section class="hx" data-stop="Products"><div class="hx-mist" aria-hidden="true"><i></i><i></i><i></i></div><div class="container">
+ <div class="hx-head"><h1>${'Software for the way your business runs.'.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ')}</h1><div><p>Products for WhatsApp, calls, bookings, reviews, payments, accounts and printing. And a team in India that builds the website, app or automation you can’t buy ready-made.</p><div class="hx-actions"><a class="button button-lime" href="/login/">Log in</a><a class="button hx-ghost" href="/contact/">Start a project</a></div></div></div>
  ${launcher(lineup)}
 </div></section>
 ${filmSection(products)}

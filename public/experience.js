@@ -95,7 +95,7 @@ document.querySelectorAll('.nx-clips video').forEach(clip=>clip.addEventListener
 document.querySelectorAll('[data-launcher]').forEach(async box=>{
   const rows=[...box.querySelectorAll('li')],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cloud,timer,shown=false,held=false;
-  const choose=row=>{rows.forEach(r=>r.toggleAttribute('data-on',r===row));cloud?.show(row.dataset.slug,getComputedStyle(row).getPropertyValue('--pop').trim());};
+  const choose=row=>{rows.forEach(r=>r.toggleAttribute('data-on',r===row));cloud?.show(row.dataset.slug,getComputedStyle(row).getPropertyValue('--vivid').trim());};
   const next=()=>{clearInterval(timer);if(!still&&shown&&!held)timer=setInterval(()=>{if(!document.hidden)choose(rows[(rows.findIndex(r=>r.hasAttribute('data-on'))+1)%rows.length]);},3600);};
   const hold=row=>{held=true;clearInterval(timer);if(!row.hasAttribute('data-on'))choose(row);};
   rows.forEach(row=>{row.addEventListener('pointerenter',()=>hold(row));row.addEventListener('focusin',()=>hold(row));});
@@ -112,7 +112,7 @@ document.querySelectorAll('[data-launcher]').forEach(async box=>{
     const rail=document.createElement('nav');rail.className='stops';rail.setAttribute('aria-label','On this page');
     parts.forEach((part,i)=>{part.id||='part-'+i;const a=document.createElement('a');a.href='#'+part.id;a.innerHTML='<span></span>';a.firstChild.textContent=part.dataset.stop;rail.append(a);});
     document.body.append(rail);const links=[...rail.children];
-    const mark=()=>{const at=parts.findLastIndex(p=>p.getBoundingClientRect().top<innerHeight*.5);links.forEach((a,i)=>{a.toggleAttribute('data-past',i<=at);if(i===at)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});rail.toggleAttribute('data-bright',/cx|ix|closing-cta/.test(parts[Math.max(at,0)].className));};
+    const mark=()=>{const at=parts.findLastIndex(p=>p.getBoundingClientRect().top<innerHeight*.5);links.forEach((a,i)=>{a.toggleAttribute('data-past',i<=at);if(i===at)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});rail.toggleAttribute('data-bright',false);};
     let wait;addEventListener('scroll',()=>{wait||=requestAnimationFrame(()=>{wait=0;mark();});},{passive:true});mark();
   }
 }
@@ -138,7 +138,7 @@ document.querySelectorAll('[data-films]').forEach(box=>{
   // Items below the first screen rise into place once. Without JavaScript they are simply visible.
   if(!calm.matches){
     const seen=new IntersectionObserver(es=>es.forEach(({target,isIntersecting})=>{if(isIntersecting){target.classList.add('in');seen.unobserve(target);}}),{rootMargin:'0px 0px 12% 0px'});
-    document.querySelectorAll('.cx-list li,.wx-col li,.ex-chat p,.ex-list li,.ix li,.rx article,.qx details,.pg-card,.ft-products li,.nx-editorial-card,.nx-service-row,.px-feature-card,.lg-section li').forEach(el=>{
+    document.querySelectorAll('.section h2,.closing-cta h2,.cx-list li,.wx-col li,.ex-chat p,.ex-list li,.ix li,.rx article,.qx details,.pg-card,.ft-products li,.nx-editorial-card,.nx-service-row,.px-feature-card,.lg-section li').forEach(el=>{
       if(el.getBoundingClientRect().top<innerHeight)return;
       el.classList.add('js-reveal');el.style.setProperty('--d',[...el.parentElement.children].indexOf(el)%6*70*(el.closest('.ex-chat')?4:1)+'ms');seen.observe(el);
     });
@@ -161,4 +161,20 @@ document.querySelectorAll('[data-films]').forEach(box=>{
 {
   const lit=new IntersectionObserver(es=>es.forEach(({target,isIntersecting,boundingClientRect:r})=>target.toggleAttribute('data-lit',isIntersecting||r.top<0)),{rootMargin:'-1px 0px -42% 0px'});
   document.querySelectorAll('.tx li').forEach(s=>lit.observe(s));
+}
+
+// Header: a soft highlight follows the pointer, and menus open when a mouse rests on them.
+{
+  const nav=document.querySelector('#main-nav'),glide=document.createElement('i');glide.className='nav-glide';nav.prepend(glide);
+  const mouse=matchMedia('(hover: hover) and (min-width: 1001px)');
+  const items=[...nav.children].filter(e=>e!==glide);
+  items.forEach(el=>el.addEventListener('pointerenter',()=>{const t=el.matches('.nav-dropdown')?el.firstElementChild:el;glide.style.cssText=`left:${t.offsetLeft-12}px;width:${t.offsetWidth+24}px;opacity:1`;}));
+  nav.addEventListener('pointerleave',()=>{glide.style.opacity=0;});
+  document.querySelectorAll('.nav-dropdown').forEach(d=>{
+    const button=d.querySelector('button');let timer,opened=0;const open=()=>button.getAttribute('aria-expanded')==='true';
+    d.addEventListener('pointerenter',e=>{clearTimeout(timer);if(e.pointerType==='mouse'&&mouse.matches&&!open())timer=setTimeout(()=>{if(!open()){button.click();opened=Date.now();}},90);});
+    d.addEventListener('pointerleave',e=>{clearTimeout(timer);if(e.pointerType==='mouse'&&mouse.matches)timer=setTimeout(()=>{if(open())button.click();},180);});
+    // A click straight after the menu opened by itself should not close it.
+    button.addEventListener('click',e=>{if(e.isTrusted&&e.detail&&Date.now()-opened<500)e.stopImmediatePropagation();},true);
+  });
 }

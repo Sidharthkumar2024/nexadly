@@ -5,7 +5,7 @@ import {arrowUp} from './ui.mjs';
 export function launcher(lineup){
  return `<div class="lx" data-launcher>
   <div class="lx-stage" aria-hidden="true"><canvas></canvas></div>
-  <ul class="lx-list">${lineup.map((p,i)=>p.domain?`<li data-slug="${p.slug}"${i?'':' data-on'} style="--ink:${p.ink};--pop:${p.pop}"><a class="lx-open" href="${p.domain}">${mark(p.slug)}<span><strong>${p.name}</strong><small>${p.line}</small></span></a><a class="lx-login" href="${p.login}" aria-label="Log in to ${p.name}">Log in</a><span class="lx-arrow" aria-hidden="true">${arrowUp}</span></li>`:`<li class="lx-soon" data-slug="${p.slug}" style="--ink:${p.ink};--pop:${p.pop}">${mark(p.slug)}<span><strong>${p.name}</strong><small>${p.line}</small></span><b>Coming soon</b></li>`).join('')}</ul>
+  <ul class="lx-list">${lineup.map((p,i)=>`<li data-slug="${p.slug}"${i?'':' data-on'} style="--ink:${p.ink};--pop:${p.pop};--vivid:${p.vivid}"><a class="lx-open" href="${p.domain}">${mark(p.slug)}<span><strong>${p.name}</strong><small>${p.line}</small></span></a>${p.login?`<a class="lx-login" href="${p.login}" aria-label="Log in to ${p.name}">Log in</a>`:''}<span class="lx-arrow" aria-hidden="true">${arrowUp}</span></li>`).join('')}</ul>
  </div>`;
 }
 
