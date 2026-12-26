@@ -1,5 +1,5 @@
 import {escape} from './ui.mjs';
-import {companyAddress} from './company.mjs';
+import {companyAddress, salesPhone } from './company.mjs';
 
 export const PRODUCTION_ORIGIN = 'https://nexadly.com';
 export const PREVIEW_ORIGIN = 'https://nexadly-digital.sidharthkumar2028.chatgpt.site';
@@ -84,7 +84,7 @@ export function renderSeo(path, page, config) {
       logo: { '@id': logoId }, email: 'hello@nexadly.com',
       description: 'Technology, marketing and automation for growth. Website and software development, AI automation, API integration and digital marketing services.',
       address: { '@type': 'PostalAddress', ...companyAddress },
-      contactPoint: { '@type': 'ContactPoint', contactType: 'Sales enquiries', email: 'hello@nexadly.com' },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'Sales and support', telephone: salesPhone, email: 'hello@nexadly.com' },
     });
     graph.push({ '@type': 'WebSite', '@id': websiteId, name: 'Nexadly', url: `${origin}/`, publisher: { '@id': organizationId }, inLanguage: 'en' });
     graph.push({ '@type': 'ImageObject', '@id': imageId, url: image, contentUrl: image, caption: imageAlt, ...(imageMetadata || {}) });
