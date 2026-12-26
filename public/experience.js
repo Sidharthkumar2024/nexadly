@@ -157,11 +157,41 @@ document.querySelectorAll('[data-films]').forEach(box=>{
   }
 }
 
-// Project steps light up as they pass the middle of the screen.
-{
-  const lit=new IntersectionObserver(es=>es.forEach(({target,isIntersecting,boundingClientRect:r})=>target.toggleAttribute('data-lit',isIntersecting||r.top<0)),{rootMargin:'-1px 0px -42% 0px'});
-  document.querySelectorAll('.tx li').forEach(s=>lit.observe(s));
+// Opening: NEXADLY in points. A light scroll goes through the word and into the page.
+if(document.documentElement.classList.contains('has-intro')){
+  const box=document.querySelector('.intro'),hold=document.querySelector('.hx-hold'),hero=hold.firstElementChild,button=box.querySelector('button'),root=document.documentElement;let art,done=false;
+  hero.style.top=hold.offsetTop+'px';scrollTo(0,0);
+  const length=()=>hold.offsetHeight-hero.offsetHeight;
+  const move=()=>{const p=Math.min(1,scrollY/length()),out=Math.max(0,(p-.35)/.55);art?.through(p);box.style.setProperty('--out',Math.min(1,out));if((p>=1)!==done){done=p>=1;box.style.visibility=done?'hidden':'';root.classList.toggle('intro-open',done);art?.rest(!done);}};
+  const open=()=>scrollTo({top:length()+1,behavior:'smooth'});
+  addEventListener('scroll',move,{passive:true});button.addEventListener('click',open);
+  // Reaching past the button with the keyboard opens the page at once.
+  document.addEventListener('focusin',e=>{if(!done&&!box.contains(e.target))scrollTo({top:length()+1,behavior:'instant'});});
+  import('/word.js').then(m=>m.word(box.querySelector('canvas'))).then(a=>{art=a;move();}).catch(()=>{root.classList.remove('has-intro');});
 }
+document.querySelectorAll('.ft-word').forEach(box=>new IntersectionObserver((es,seen)=>{if(!es.some(e=>e.isIntersecting))return;seen.disconnect();import('/word.js').then(m=>m.word(box.firstElementChild,{still:matchMedia('(prefers-reduced-motion: reduce)').matches,fill:1})).catch(()=>box.remove());},{rootMargin:'0px 0px -80px'}).observe(box));
+
+// Company numbers count up once when they come into view.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;seen.unobserve(e.target);const n=Number(e.target.dataset.count),t0=performance.now();(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/1200));e.target.textContent=Math.round(n*(1-(1-k)**3))+(e.target.hasAttribute('data-plus')?'+':'');if(k<1)requestAnimationFrame(step);})(t0);}),{threshold:.6});document.querySelectorAll('[data-count]').forEach(x=>seen.observe(x));}
+
+// Tabs: click, or use the arrow keys.
+function tabs(list,after){
+  const all=[...list.querySelectorAll('[role=tab]')];
+  const show=(tab,focus)=>{all.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+    if(focus)tab.focus({preventScroll:true});list.scrollTo({left:tab.offsetLeft-list.clientWidth/2+tab.offsetWidth/2,behavior:'smooth'});after?.(all.indexOf(tab));};
+  all.forEach((tab,i)=>{tab.addEventListener('click',()=>show(tab));tab.addEventListener('keydown',e=>{const to={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:all.length-1}[e.key];if(to===undefined)return;e.preventDefault();show(all[(to+all.length)%all.length],true);});});
+  return {all,show};
+}
+document.querySelectorAll('[data-tabs]').forEach(box=>{
+  const {all,show}=tabs(box.querySelector('[role=tablist]'));
+  const open=()=>{const t=all.find(t=>'#'+t.getAttribute('aria-controls')===location.hash);if(t)show(t);};open();addEventListener('hashchange',open);
+});
+document.querySelectorAll('[data-project]').forEach(box=>{
+  let at=0;const back=box.querySelector('[data-move="-1"]'),next=box.querySelector('[data-move="1"]'),end=box.querySelector('[data-end]');
+  const {all,show}=tabs(box.querySelector('[role=tablist]'),i=>{at=i;box.style.setProperty('--at',i/3);all.forEach((t,k)=>t.toggleAttribute('data-done',k<i));back.disabled=!i;next.hidden=i===3;end.hidden=i!==3;});
+  [back,next].forEach(b=>b.addEventListener('click',()=>show(all[at+Number(b.dataset.move)])));
+  box.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{box.querySelectorAll('[data-kind]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));box.querySelectorAll('[data-for]').forEach(c=>{c.hidden=c.dataset.for!==b.dataset.kind;});}));
+});
 
 // Header: a soft highlight follows the pointer, and menus open when a mouse rests on them.
 {
