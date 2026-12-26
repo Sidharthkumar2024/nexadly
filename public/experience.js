@@ -120,12 +120,12 @@ document.querySelectorAll('[data-launcher]').forEach(async box=>{
 document.querySelectorAll('[data-films]').forEach(box=>{
   const video=box.querySelector('video'),link=box.querySelector('[data-film-link]');
   box.querySelectorAll('[data-film]').forEach(button=>button.addEventListener('click',()=>{
-    const {film,name,title,link:href}=button.dataset;
+    const {film,name,title,link:href,captions}=button.dataset;
     box.querySelectorAll('[data-film]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     box.querySelector('[data-film-name]').textContent=name;box.querySelector('[data-film-title]').textContent=title;
     link.href=href;link.textContent='Open '+name;
     video.poster=`/media/films/${film}.jpg`;video.setAttribute('aria-label',name+': '+title);
-    const old=video.querySelector('track'),track=old.cloneNode();track.src=`/media/films/${film}.vtt`;old.replaceWith(track);
+    const old=video.querySelector('track'),track=old.cloneNode();track.src=captions;old.replaceWith(track);
     video.src=`/media/films/${film}.mp4`;video.play().catch(()=>{});
   }));
 });

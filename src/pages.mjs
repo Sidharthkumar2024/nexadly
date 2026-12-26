@@ -547,7 +547,7 @@ function resourceCard(resource) {
 pages['/resources/'] = {
   title:'Practical Technology & Growth Guides | Nexadly',description:'Original guides to Nexadly WhatsApp, Lipi Now, CallVani, Adgrowly, SwiftUPI and ChairManage, alongside practical technology and business planning articles.',
   body:wrap(`${hero('THE NEXADLY JOURNAL','Guides for daily work','How to set up a product, brief a project or choose what to automate first.')}
-  <section class="container section"><div class="nx-exp-heading"><p class="eyebrow">PRODUCT NOTES</p><h2>Find the guide for your product.</h2></div>${productJournalCards()}</section><section class="container section"><div class="nx-exp-heading"><p class="eyebrow">BUILDING & GROWING</p><h2>Before the next project.</h2></div><div class="nx-three-grid nx-resource-grid">${resources.map(resourceCard).join('')}</div></section>
+  <section class="container section"><div class="nx-exp-heading"><h2>Find the guide for your product.</h2></div>${productJournalCards()}</section><section class="container section"><div class="nx-exp-heading"><p class="eyebrow">BUILDING & GROWING</p><h2>Before the next project.</h2></div><div class="nx-three-grid nx-resource-grid">${resources.map(resourceCard).join('')}</div></section>
   <section class="container section"><div class="nx-resource-banner"><span class="nx-resource-asterisk" aria-hidden="true">✳</span><div><p class="eyebrow">THINKING ABOUT A PROJECT?</p><h2>Turn the idea<br> into a useful brief.</h2><p>Start with the business problem, the people involved and the result you want to work towards.</p>${link('/contact/','Prepare your project brief','button button-dark')}</div></div></section>`)
 };
 resources.forEach(resource=>{

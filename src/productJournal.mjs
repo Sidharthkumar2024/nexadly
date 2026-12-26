@@ -1,3 +1,4 @@
+import {mark as productMark} from './tours.mjs';
 import {escape} from './ui.mjs';
 
 export const PRODUCT_ARTICLES = [
@@ -141,9 +142,11 @@ export const PRODUCT_ARTICLES = [
   }
 ];
 
+const order=['nexa-flow','adgrowly','chair-manage','callvani','swiftupi','lipi-now'];
 export function productJournalCards(){
-  return `<div class="nx-journal-grid">${PRODUCT_ARTICLES.map((a,i)=>`<article class="nx-journal-card"><a href="/resources/${a.slug}/"><div class="nx-journal-art" style="--journal-accent:${a.accent}" aria-hidden="true"><span>${String(i+1).padStart(2,'0')} / PRODUCT NOTES</span><strong>${escape(a.product)}</strong><div class="nx-journal-lines"><i></i><i></i><i></i></div><b>↗</b></div><div class="nx-journal-copy"><p class="nx-journal-meta">${a.category} <span>${a.readTime}</span></p><h3>${a.title}</h3><p>${a.description}</p><span class="nx-journal-read">Read the guide <span aria-hidden="true">↗</span></span></div></a></article>`).join('')}</div>`;
+  const cards=[...PRODUCT_ARTICLES].sort((a,b)=>order.indexOf(a.productSlug)-order.indexOf(b.productSlug));
+  return `<div class="nx-journal-grid">${cards.map(a=>`<article class="nx-journal-card"><a href="/resources/${a.slug}/"><div class="nx-journal-art"><img src="/media/films/${a.productSlug}.jpg" width="640" height="360" alt="" loading="lazy"></div><div class="nx-journal-copy"><p class="nx-journal-meta"><strong>${productMark(a.productSlug)}${escape(a.product)}</strong> <span>${a.readTime.toLowerCase()}</span></p><h3>${a.title}</h3><p>${a.description}</p><span class="nx-journal-read">Read the guide <span aria-hidden="true">↗</span></span></div></a></article>`).join('')}</div>`;
 }
 export function productJournalSection(){
-  return `<section class="container section nx-product-journal" id="product-journal"><div class="nx-exp-heading"><p class="eyebrow">THE NEXADLY JOURNAL</p><h2>Learn before you start</h2><p>One four-minute guide for each product, with the setup steps and the checks worth doing first.</p></div>${productJournalCards()}<div class="nx-exp-actions"><a class="text-link" href="/resources/">Browse all articles & guides ↗</a></div></section>`;
+  return `<section class="container section nx-product-journal" id="product-journal"><div class="nx-exp-heading"><h2>Learn before you start</h2><p>One four-minute guide for each product, with the setup steps and the checks worth doing first.</p></div>${productJournalCards()}<div class="nx-exp-actions"><a class="text-link" href="/resources/">Browse all articles & guides ↗</a></div></section>`;
 }
