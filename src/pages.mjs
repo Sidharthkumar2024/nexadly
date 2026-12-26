@@ -1,3 +1,4 @@
+import {industryDepth} from './industryDepth.mjs';
 import {serviceDepth} from './serviceDepth.mjs';
 import {PRODUCT_ARTICLES,productJournalCards} from './productJournal.mjs';
 import {serviceCopy,industryCopy} from './seoCopy.mjs';
@@ -416,13 +417,15 @@ export const industries = [
 ];
 
 function industryPage(industry) {
-  const [heading,description,starts,asked]=industryCopy[industry.slug];
+  const [heading,description,starts,asked]=industryCopy[industry.slug], depth=industryDepth[industry.slug];
   return {title:`${heading} | Nexadly`,description,seo:{name:industry.name},body:wrap(`${hero(`INDUSTRIES / ${industry.name.toUpperCase()}`,heading,industry.intro,link('/contact/','Discuss your requirements','button button-dark'))}
-    <section class="nx-soft-section"><div class="container section"><div class="nx-section-intro"><p class="eyebrow">UNDERSTANDING YOUR BUSINESS</p><h2>Start with the<br> everyday challenges.</h2></div><div class="nx-three-grid">${industry.challenges.map(([title,body],i)=>card(`0${i+1}`,title,body)).join('')}</div></div></section>
-    <section class="container section nx-split"><div><p class="eyebrow">CONNECTED CAPABILITIES</p><h2>Build the right<br> combination.</h2><p>We’ll define a scope around your business model, current systems and operational needs.</p></div><div class="nx-linked-stack">${industry.services.map((slug)=>`<article>${serviceLink(slug)}<p>${serviceBySlug[slug].summary}</p></article>`).join('')}</div></section>
-    <section class="container section"><div class="nx-product-callout"><div><p class="eyebrow">PRODUCTS TO EXPLORE</p><h2>A useful place to start.</h2><p>${industry.productText}</p></div><div class="nx-product-links">${industry.products.length ? industry.products.map((slug)=>link(`/products/${slug}/`,productNames[slug])).join('') : link('/services/custom-software-development/','Explore custom software')}</div></div></section>
+    <section class="nx-soft-section"><div class="container section"><div class="nx-section-intro"><p class="eyebrow">UNDERSTANDING YOUR BUSINESS</p><h2>Problems we hear most</h2></div><div class="nx-three-grid">${industry.challenges.map(([title,body],i)=>card(`0${i+1}`,title,body)).join('')}</div></div></section>
+    <section class="container section sd-options"><h2>${depth.h}</h2><div class="sd-grid">${depth.steps.map(([title,body])=>`<article><h3>${title}</h3><p>${body}</p></article>`).join('')}</div></section>
+    <section class="container section nx-split"><div><p class="eyebrow">CONNECTED CAPABILITIES</p><h2>Services that fit</h2><p>Start with one. We will tell you if you do not need the others.</p></div><div class="nx-linked-stack">${industry.services.map((slug)=>`<article>${serviceLink(slug)}<p>${serviceBySlug[slug].summary}</p></article>`).join('')}</div></section>
+    <section class="container section"><div class="nx-product-callout"><div><p class="eyebrow">PRODUCTS TO EXPLORE</p><h2>Our products to try</h2><p>${industry.productText}</p></div><div class="nx-product-links">${industry.products.length ? industry.products.map((slug)=>link(`/products/${slug}/`,productNames[slug])).join('') : link('/services/custom-software-development/','Explore custom software')}</div></div></section>
     <section class="nx-soft-section"><div class="container section"><div class="nx-section-intro"><h2>Good first projects</h2><p>Small pieces of work that usually help early. Pick one and we will scope it with you.</p></div><div class="nx-three-grid">${starts.map(([title,body],i)=>card(`0${i+1}`,title,body)).join('')}</div></div></section>
-    <section class="container section nx-faq nx-service-faq"><div><h2>Questions we hear</h2>${link('/contact/','Ask us something else')}</div><div>${asked.map(([q,a])=>`<details><summary>${q}<span aria-hidden="true">+</span></summary><p>${a}</p></details>`).join('')}</div></section>
+    <section class="container section sd-cost"><div><h2>Check these before you buy or build</h2><p>Useful questions for any supplier, including us.</p>${link('/pricing/','How our pricing works')}</div><ul>${depth.check.map(x=>`<li>${x}</li>`).join('')}</ul></section>
+    <section class="container section nx-faq nx-service-faq"><div><h2>Questions we hear</h2>${link('/contact/','Ask us something else')}</div><div>${[...depth.faqs,...asked].map(([q,a])=>`<details><summary>${q}<span aria-hidden="true">+</span></summary><p>${a}</p></details>`).join('')}</div></section>
     ${cta('A clearer plan.<br> For your business.', 'Tell us about the challenge you want to solve. We’ll help you connect it to the right mix of technology, automation and digital services.')}`)};
 }
 
