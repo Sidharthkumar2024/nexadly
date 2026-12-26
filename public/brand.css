@@ -4,10 +4,7 @@
 .site-header .brand{width:180px;padding:0}
 .site-header .nav-wrap{height:76px}
 /* Preserve the artwork's exact colors; soften the full header behind it. */
-.site-header.on-hero:not(.scrolled){color:var(--ink)}
-.site-header.on-hero:not(.scrolled)::before{content:'';position:absolute;inset:0 0 -24px;z-index:-1;background:linear-gradient(180deg,#eff5ff 0%,#eff5fff2 52%,#eff5ffc2 68%,#eff5ff00 100%);pointer-events:none}
-.footer-brand .brand{width:min(320px,100%);max-width:100%}
 @media(min-width:1001px) and (max-width:1200px){.site-header .brand{width:175px}.nav-wrap{gap:15px}#main-nav{gap:12px;font-size:13px}}
 @media(max-width:1000px){#main-nav{top:75px;max-height:calc(100svh - 76px)}}
-@media(max-width:700px){.site-header .nav-wrap{height:64px}.site-header .brand{width:168px}#main-nav{top:63px;max-height:calc(100svh - 64px)}.footer-brand .brand{width:min(320px,100%)}}
+@media(max-width:700px){.site-header .nav-wrap{height:64px}.site-header .brand{width:168px}#main-nav{top:63px;max-height:calc(100svh - 64px)}}
 @media(max-width:480px){.nav-cta{display:none}.site-header .brand{width:168px}.nav-wrap{gap:16px}}

@@ -3,7 +3,7 @@ import {companyAddress} from './company.mjs';
 
 export const PRODUCTION_ORIGIN = 'https://nexadly.com';
 export const PREVIEW_ORIGIN = 'https://nexadly-digital.sidharthkumar2028.chatgpt.site';
-export const DEFAULT_SOCIAL_IMAGE = '/assets/nexadly-hero.png';
+export const DEFAULT_SOCIAL_IMAGE = '/assets/nexadly-share.png';
 export const ORGANIZATION_LOGO = '/assets/nexadly-ribbon-logo.png';
 const collectionPaths = new Set(['/services/', '/products/', '/solutions/', '/industries/', '/resources/']);
 const sectionNames = {
@@ -59,7 +59,7 @@ export function renderSeo(path, page, config) {
   const description = cleanText(page.description);
   const imagePath = page.seo?.image || DEFAULT_SOCIAL_IMAGE;
   const image = absolute(imagePath, origin);
-  const imageAlt = page.seo?.imageAlt || 'Original abstract Nexadly brand artwork';
+  const imageAlt = page.seo?.imageAlt || 'Nexadly: software for the way your business runs';
   const imageMetadata = config.images?.[imagePath];
   const isArticle = /^\/resources\/[^/]+\/$/.test(path);
   const indexable = publicIndexing && path !== '/404/' && !page.seo?.noindex;
@@ -80,7 +80,7 @@ export function renderSeo(path, page, config) {
       ...(config.images?.[ORGANIZATION_LOGO] || {}),
     });
     graph.push({
-      '@type': 'Organization', '@id': organizationId, name: 'Nexadly', url: `${origin}/`,
+      '@type': 'Organization', '@id': organizationId, name: 'Nexadly', alternateName: 'Next Generation Advertisement Group', numberOfEmployees: { '@type': 'QuantitativeValue', value: 15 }, url: `${origin}/`,
       logo: { '@id': logoId }, email: 'hello@nexadly.com',
       description: 'Technology, marketing and automation for growth. Website and software development, AI automation, API integration and digital marketing services.',
       address: { '@type': 'PostalAddress', ...companyAddress },
@@ -117,7 +117,8 @@ export function renderSeo(path, page, config) {
       graph.push({
         '@type': 'SoftwareApplication', '@id': webpage.mainEntity['@id'],
         name: productNames[product[1]], applicationCategory: 'BusinessApplication',
-        description, url: canonical, publisher: { '@id': organizationId }, mainEntityOfPage: { '@id': pageId },
+        description, url: canonical, publisher: { '@id': organizationId }, mainEntityOfPage: { '@id': pageId }, operatingSystem: 'Web',
+        ...(page.seo?.offer ? { offers: { '@type': 'Offer', ...page.seo.offer } } : {}),
       });
     }
     if (isArticle) {
@@ -128,6 +129,9 @@ export function renderSeo(path, page, config) {
         author: { '@id': organizationId }, publisher: { '@id': organizationId }, inLanguage: 'en',
       });
     }
+    // Films: facts read from the files on the page.
+    for (const film of page.seo?.films || []) graph.push({ '@type': 'VideoObject', '@id': `${canonical}#film-${film.slug}`, name: `${film.name}: ${film.title}`, description: film.text, transcript: film.text, thumbnailUrl: absolute(`/media/films/${film.slug}.jpg`, origin), contentUrl: absolute(`/media/films/${film.slug}.mp4`, origin), uploadDate: '2026-12-26T09:00:00Z', duration: `PT${film.seconds}S`, inLanguage: 'en', publisher: { '@id': organizationId } });
+    if (page.seo?.items) graph.push({ '@type': 'ItemList', '@id': `${canonical}#list`, itemListElement: page.seo.items.map(([name, to], i) => ({ '@type': 'ListItem', position: i + 1, name, url: absolute(to, origin) })) });
     graph.push(webpage);
   }
 

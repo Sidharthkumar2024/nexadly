@@ -34,6 +34,9 @@ export const films = [
   "title": "Phone to print shop"
  }
 ];
+// Spoken words come from the captions and lengths from the files, so search data matches what plays.
+const seconds={'nexa-flow':39,adgrowly:39,'chair-manage':40,callvani:35,swiftupi:36,'lipi-now':38};
+export const filmData=slugs=>films.filter(f=>slugs.includes(f.slug)).map(f=>({...f,seconds:seconds[f.slug],text:readFileSync(new URL(`../content/captions/${f.slug}.vtt`,import.meta.url),'utf8').split(/\r?\n/).filter(l=>l&&l!=='WEBVTT'&&!l.includes('-->')).join(' ')}));
 const path=slug=>'/media/films/'+slug;
 export function filmSection(products){
  const by=Object.fromEntries(products.map(p=>[p.slug,p]));const [first]=films;

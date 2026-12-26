@@ -5,6 +5,7 @@ import {home,productIndex} from './src/home.mjs';
 import {products,renderProduct} from './src/products.mjs';
 import {loginPage} from './src/launcher.mjs';
 import {pages} from './src/pages.mjs';
+import {films,filmData} from './src/films.mjs';
 import {legalPages,reviewLegalPages} from './src/legal.mjs';
 import {createSiteConfig,renderSitemap,renderRobots,DEFAULT_SOCIAL_IMAGE,ORGANIZATION_LOGO} from './src/seo.mjs';
 const review=process.argv.includes('--legal-review');
@@ -19,10 +20,12 @@ for(const path of [DEFAULT_SOCIAL_IMAGE,ORGANIZATION_LOGO]){
   images[path]={width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20)};
 }
 const config={...createSiteConfig(),images};
-const stylesheetLink='<link rel="stylesheet" href="/enhancements.css">';
-const stylesheetVersion=createHash('sha256').update(await readFile('public/enhancements.css')).digest('hex');
+// All styles travel in one file, in this order, so a page waits for a single request.
+const sheets=['styles.css', 'products.css', 'pages.css', 'legal.css', 'enhancements.css', 'platforms.css', 'brand.css', 'corporate.css', 'footer.css', 'experience.css', 'redesign.css'];
+const css=(await Promise.all(sheets.map(f=>readFile('public/'+f,'utf8')))).join('\n').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\n\s*/g,'\n').replace(/\n+/g,'\n');
 const revisions=new Map();
-for(const asset of ['/experience.css','/redesign.css','/experience.js','/media/nexadly-product-film-poster.jpg']){
+revisions.set('/site.css',createHash('sha256').update(css).digest('hex').slice(0,12));
+for(const asset of ['/experience.js','/app.js','/intro.js','/media/nexadly-product-film-poster.jpg']){
  revisions.set(asset,createHash('sha256').update(await readFile('public'+asset)).digest('hex').slice(0,12));
 }
 const policy=new Set(Object.keys(legalPages));
@@ -31,12 +34,14 @@ function renderPage(path,page,config){
  if(!policy.has(path))page={...page,body:page.body.replace(/<p class="eyebrow[^"]*">[\s\S]*?<\/p>/g,'').replace(/<h([12])([^>]*)>([\s\S]*?)<\/h\1>/g,(m,n,at,t)=>`<h${n}${at}>${t.replace(/<\/?em>/g,'')}</h${n}>`)};
  let html=shell(path,page,config);
  for(const [asset,revision] of revisions)html=html.replaceAll('"'+asset+'"','"'+asset+'?v='+revision+'"');
- if(html.split(stylesheetLink).length!==2)throw new Error('Expected exactly one enhancements stylesheet link.');
- return html.replace(stylesheetLink,`<link rel="stylesheet" href="/enhancements.css?v=${stylesheetVersion}">`);
+ // Text and layout come first: pictures below the header wait until they are near the screen.
+ const at=html.indexOf('</header>');if(at<0)return html;const head=html.slice(0,at),rest=[html.slice(at+9)];
+ return head+'</header>'+rest.join('</header>').replace(/<img (?![^>]*loading=)/g,'<img loading="lazy" ').replace(/<video([^>]*?) poster="/g,'<video$1 data-poster="');
 }
 const output=review?'review-dist':'dist';
-const routes={'/':{title:'Business Software, Websites & Automation | Nexadly',description:'Business products for WhatsApp, calling, bookings, reviews, UPI and printing, plus website, app and store development by a team in New Delhi.',body:home()},'/products/':productIndex(),'/login/':loginPage(products),...Object.fromEntries(products.map(p=>[`/products/${p.slug}/`,renderProduct(p.slug)])),...pages,...(review?reviewLegalPages:legalPages)};
+const routes={'/':{title:'Websites, Apps & Business Software Company | Nexadly',seo:{films:filmData(films.map(f=>f.slug))},description:'Business products for WhatsApp, calling, bookings, reviews, UPI and printing, plus website, app and store development by a team in New Delhi.',body:home()},'/products/':{...productIndex(),seo:{items:products.map(p=>[p.name,`/products/${p.slug}/`])}},'/login/':loginPage(products),...Object.fromEntries(products.map(p=>[`/products/${p.slug}/`,renderProduct(p.slug)])),...pages,...(review?reviewLegalPages:legalPages)};
 await rm(output,{recursive:true,force:true});await mkdir(output,{recursive:true});await cp('public',output,{recursive:true});
+for(const f of sheets)await rm(`${output}/${f}`);await writeFile(output+'/site.css',css);await rm(output+'/assets/nexadly-hero.png');// source artwork, not used on a page
 for(const [path,page] of Object.entries(routes)){const dir=output+path;await mkdir(dir,{recursive:true});await writeFile(dir+'index.html',renderPage(path,page,config));}
 await writeFile(output+'/404.html',renderPage('/404/',{title:'Page not found',description:'Find your way back to Nexadly.',body:'<section class="page-hero container"><p class="eyebrow">404 / A DIFFERENT DIRECTION</p><h1>Let’s get you<br>back on track.</h1><p class="lead">The page you are looking for is not here.</p><a class="button button-dark" href="/">Back to Nexadly →</a></section>'},config));
 await writeFile(output+'/sitemap.xml',renderSitemap(routes,config));

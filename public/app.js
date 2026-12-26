@@ -25,3 +25,7 @@ if('IntersectionObserver' in window&&!reducedMotion.matches){
  document.querySelectorAll('.section-top,.intro-section>div,.product-tile,.service-card,.commerce-story,.commerce-art,.feature-card,.resource-card,.value-row,.nx-deliverable-card,.nx-service-steps .nx-editorial-card').forEach((el,index)=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('reveal-target','reveal-pending');el.style.setProperty('--reveal-delay',`${index%3*55}ms`);observer.observe(el);}});
  reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches){document.querySelectorAll('.reveal-pending').forEach(el=>el.classList.remove('reveal-pending'));observer.disconnect();}});
 }
+
+// Video pictures load when the player is close to the screen.
+const posters=new IntersectionObserver(list=>{for(const {isIntersecting,target} of list)if(isIntersecting){target.poster||=target.dataset.poster;posters.unobserve(target);}},{rootMargin:'700px'});
+document.querySelectorAll('video[data-poster]').forEach(video=>posters.observe(video));
