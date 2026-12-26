@@ -26,13 +26,13 @@ export const PRODUCT_ARTICLES = [
     ],checklist:['Check the selected outlet and available print options.','Preview the document and review the quote.','Test the actual printer before offering new settings.','Collect only after the counter confirms readiness.']
   },
   {
-    slug:'nexa-flow-shopify-whatsapp-support',product:'Nexadly WhatsApp',productSlug:'nexa-flow',category:'CUSTOMER CONVERSATIONS',readTime:'4 MIN READ',accent:'#e0eee2',
+    slug:'nexa-flow-shopify-whatsapp-support',product:'Nexadly WhatsApp Business API',productSlug:'nexa-flow',category:'CUSTOMER CONVERSATIONS',readTime:'4 MIN READ',accent:'#e0eee2',
     title:'Connect your store to a more useful WhatsApp conversation.',
     description:'Plan Shopify and WooCommerce enquiries, campaigns and human handoffs around a customer journey your team can test.',
     sections:[
       ['Choose one customer question first',[
         'Start with something specific: a shopper wants to check an order, understand a product or reach a person. Map the information your team needs and where it comes from. A useful WhatsApp journey helps the customer complete that task without repeating the same details.',
-        'Nexadly WhatsApp combines a shared inbox, contact context, templates, campaigns and supported automation. A store connection is one part of the setup; number registration and Meta messaging eligibility are separate requirements.'
+        'Nexadly WhatsApp Business API combines a shared inbox, contact context, templates, campaigns and supported automation. A store connection is one part of the setup; number registration and Meta messaging eligibility are separate requirements.'
       ]],
       ['Keep store context tied to the customer',[
         'Connect the intended Shopify or WooCommerce store and inspect the available permissions and event settings. Before sharing an order update, match the store, order and customer identity. A phone number in a webhook alone is not a reason to disclose a different customer’s order.',
@@ -55,7 +55,7 @@ export const PRODUCT_ARTICLES = [
     sections:[
       ['Start with a bounded conversation',[
         'A voice workflow is easier to evaluate when its purpose is narrow. For example, your team may need to collect an enquiry, understand a booking request or prepare a sales follow-up. Write down the intended outcome and what the agent should do when the request falls outside it.',
-        'CallVani is the Nexadly family’s separate AI voice product. It is different from Nexadly WhatsApp’s eligible incoming human WhatsApp Calling Beta. Choose the product and connection that match the conversation you are designing.'
+        'CallVani is the Nexadly family’s separate AI voice product. It is different from Nexadly WhatsApp Business API’s eligible incoming human WhatsApp Calling Beta. Choose the product and connection that match the conversation you are designing.'
       ]],
       ['Prepare the information the agent can use',[
         'Provide current business details and clearly scoped instructions. Decide which facts can be stated, which need a lookup and which should be confirmed by a person. Avoid a broad instruction to answer everything about the business.',

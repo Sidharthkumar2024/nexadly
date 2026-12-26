@@ -5,7 +5,7 @@ export const captions=slug=>'data:text/vtt;charset=utf-8,'+encodeURIComponent(re
 export const films = [
  {
   "slug": "nexa-flow",
-  "name": "Nexadly WhatsApp",
+  "name": "Nexadly WhatsApp Business API",
   "title": "One inbox for the whole team"
  },
  {
